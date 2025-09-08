@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Contact Form</title>
+    <style>
+        /* Sticky email icon */
+        .sticky-email {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #EA4335;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .sticky-email:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Email icon SVG */
+        .email-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        /* Alert overlay */
+        .alert-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Alert box */
+        .alert-box {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 400px;
+            max-width: 90%;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form styling */
+        .enquiry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-header h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .form-header p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            height: 40px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #4285F4;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3367D6;
+        }
+
+        .btn-secondary {
+            background-color: #f1f1f1;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e1e1e1;
+        }
+    </style>
+    <!-- Include jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <!-- Page content (for demonstration) -->
+    <div style="height: 2000px; padding: 20px;">
+        <h1>Website Content</h1>
+        <p>Scroll down to see the sticky email icon remain fixed.</p>
+    </div>
+
+    <!-- Sticky email icon -->
+    <div class="sticky-email" id="emailBtn">
+        <svg class="email-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+    </div>
+
+    <!-- Email Enquiry Form -->
+    <div class="alert-overlay" id="emailOverlay">
+        <div class="alert-box">
+            <div class="form-header">
+                <h3>Contact Us</h3>
+                <p>Send us a message and we'll respond as soon as possible</p>
+            </div>
+            <form class="enquiry-form" id="emailForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEmail">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Email icon click handler
+            $("#emailBtn").click(function() {
+                $("#emailOverlay").fadeIn(300);
+            });
+
+            // Cancel button click handler
+            $("#cancelEmail").click(function() {
+                $("#emailOverlay").fadeOut(300);
+            });
+
+            // Close when clicking outside the alert box
+            $(document).click(function(event) {
+                if ($(event.target).hasClass('alert-overlay')) {
+                    $("#emailOverlay").fadeOut(300);
+                }
+            });
+
+            // Prevent clicks inside alert box from closing
+            $(".alert-box").click(function(e) {
+                e.stopPropagation();
+            });
+
+            // Form submission handler
+            $("#emailForm").submit(function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                var name = $("#name").val();
+                var email = $("#email").val();
+                var subject = $("#subject").val();
+                var message = $("#message").val();
+                
+                // Here you would typically send the form data to your server
+                // For demonstration, we'll just show an alert
+                alert("Thank you, " + name + "!\n\nYour message has been sent.\n\nWe'll respond to you at " + email + " as soon as possible.");
+                
+                // Close the form
+                $("#emailOverlay").fadeOut(300);
+                
+                // Reset the form
+                this.reset();
+                
+                // In a real implementation, you would:
+                // 1. Validate the form data
+                // 2. Send it to your server via AJAX
+                // 3. Show success/error message
+                // 4. Optionally send an email notification
+            });
+        });
+    </script>
+</body>
+</html>

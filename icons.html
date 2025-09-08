@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>docunment</title>
+     </head>
+    <style>
+        .sticky-email {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #ff5722;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-email:hover {
+            transform: scale(1.1);
+            background-color: #e64a19;
+        }
+        
+        .sticky-email i {
+            color: white;
+            font-size: 30px;
+        }
+        
+        .email-modal {
+            display: none;
+            position: fixed;
+            bottom: 50px;
+            right: 30px;
+            width: 200px;
+            background-color: rgb(10, 218, 20);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            padding: 20px;
+            animation: slideIn 0.3s ease-out;
+            height: 400px;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            color: #333;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #131313;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #0b07e9;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            height: 10px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #8607a0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 90%;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #a44cdf;
+        }
+        
+        /* Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 50px;
+            height: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: none;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid #ff5722;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="content">
+        <div style="height: 1500px;"></div>
+    </div>
+    
+    <div class="sticky-email" id="emailIcon">
+        <i class="fas fa-envelope"></i>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    <div class="email-modal" id="emailModal">
+        <div class="modal-header">
+            <h3>Contact Us</h3>
+            <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            <div class="spinner" id="spinner"></div>
+            <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+        </form>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailIcon = document.getElementById('emailIcon');
+            const overlay = document.getElementById('overlay');
+            const emailModal = document.getElementById('emailModal');
+            const closeModal = document.getElementById('closeModal');
+            const contactForm = document.getElementById('contactForm');
+            const spinner = document.getElementById('spinner');
+            const submitBtn = document.getElementById('submitBtn');
+
+            emailIcon.addEventListener('click', function() {
+                overlay.style.display = 'block';
+                emailModal.style.display = 'block';
+            });
+            
+            closeModal.addEventListener('click', closeModalHandler);
+            overlay.addEventListener('click', closeModalHandler);
+            
+            function closeModalHandler() {
+                overlay.style.display = 'none';
+                emailModal.style.display = 'none';
+            }
+            
+            emailModal.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                spinner.style.display = 'block';
+                submitBtn.style.display = 'none';
+                
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value,
+                    to_email: 'madhumurugesan51@gmail.com' 
+                };
+                
+                const serviceID = 'service_iytenrl';
+                const templateID = 'template_jiqvxjo'; 
+                const userID = '-xANWvgPtLDI45gei'; 
+                
+                emailjs.send(serviceID, templateID, formData, userID)
+                    .then(function(response) {
+                        alert('Message sent successfully!');
+                        contactForm.reset();
+                        closeModalHandler();
+                    }, function(error) {
+                        alert('Failed to send message. Please try again later.');
+                        console.error('Email sending failed:', error);
+                    })
+                    .finally(function() {
+                        spinner.style.display = 'none';
+                        submitBtn.style.display = 'block';
+                    });
+
+            });
+        });
+
+        (function() {
+            var script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
+            script.onload = function() {
+                emailjs.init('-xANWvgPtLDI45gei');
+            };
+            document.head.appendChild(script);
+        })();
+    </script>
+</body>
+</html>

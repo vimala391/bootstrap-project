@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Document</title>
+</head>
+<style>
+/* Weather Footer Styles */
+.weather-footer {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  border-top: 3px solid rgba(0, 174, 239, 0.3);
+}
+
+.footer-link {
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: #00aeef !important;
+  transform: translateX(5px);
+}
+
+.live-weather-widget {
+  border: 1px solid rgba(0, 174, 239, 0.2);
+  transition: all 0.3s ease;
+}
+
+.live-weather-widget:hover {
+  border-color: rgba(0, 174, 239, 0.5);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.social-icons a {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  background-color: #00aeef;
+  transform: translateY(-3px);
+}
+
+/* Animation for refresh button */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.refreshing {
+  animation: spin 0.7s linear infinite;
+}
+</style>
+<body>
+    <script>
+$(document).ready(function() {
+  // Set current year
+  $('#current-year').text(new Date().getFullYear());
+  
+  // Mock weather data - in a real app you'd fetch from an API
+  const weatherConditions = [
+    { temp: 72, desc: "Sunny", icon: "fa-sun", wind: 5, humidity: 45, visibility: 10, pressure: 30.12 },
+    { temp: 68, desc: "Partly Cloudy", icon: "fa-cloud-sun", wind: 8, humidity: 60, visibility: 8, pressure: 29.98 },
+    { temp: 65, desc: "Cloudy", icon: "fa-cloud", wind: 6, humidity: 70, visibility: 6, pressure: 30.05 },
+    { temp: 70, desc: "Mostly Sunny", icon: "fa-sun", wind: 7, humidity: 55, visibility: 9, pressure: 30.10 }
+  ];
+  
+  // Function to update weather widget
+  function updateWeatherWidget() {
+    const randomWeather = weatherConditions[Math.floor(Math.random() * weatherConditions.length)];
+    
+    $('#footer-temp').text(randomWeather.temp);
+    $('#footer-weather-desc').text(randomWeather.desc);
+    $('#footer-wind').text(randomWeather.wind);
+    $('#footer-humidity').text(randomWeather.humidity);
+    $('#footer-visibility').text(randomWeather.visibility);
+    $('#footer-pressure').text(randomWeather.pressure);
+    
+    // Change icon
+    $('#footer-weather-icon').html(`<i class="fas ${randomWeather.icon} fa-3x text-warning"></i>`);
+  }
+  
+  // Initial weather update
+  updateWeatherWidget();
+  
+  // Refresh weather on button click
+  $('#refresh-weather').click(function(e) {
+    e.preventDefault();
+    const btn = $(this);
+    
+    // Add spinning animation
+    btn.find('i').addClass('refreshing');
+    btn.prop('disabled', true);
+    
+    // Simulate API call delay
+    setTimeout(function() {
+      updateWeatherWidget();
+      btn.find('i').removeClass('refreshing');
+      btn.prop('disabled', false);
+      
+      // Show toast notification
+      $('.toast').toast('show');
+    }, 1000);
+  });
+  
+  // Weather alert subscription form
+  $('#weather-alert-form').submit(function(e) {
+    e.preventDefault();
+    const email = $(this).find('input[type="email"]').val();
+    
+    // Here you would typically send to your backend
+    console.log("Subscribed email:", email);
+    
+    // Show success message
+    const toast = $(`
+      <div class="toast align-items-center text-white bg-success border-0 position-fixed bottom-0 end-0 m-3" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body">
+            <i class="fas fa-check-circle me-2"></i> Success! You'll receive weather alerts at ${email}
+          </div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    `);
+    
+    $('body').append(toast);
+    toast.toast('show');
+    
+    // Remove toast after delay
+    setTimeout(() => toast.toast('dispose'), 5000);
+    
+    // Reset form
+    $(this).trigger('reset');
+  });
+  
+  // Smooth scrolling for footer links
+  $('.footer-link').click(function(e) {
+    if (this.hash !== "") {
+      e.preventDefault();
+      const hash = this.hash;
+      
+      $('html, body').animate({
+        scrollTop: $(hash).offset().top
+      }, 800, function() {
+        window.location.hash = hash;
+      });
+    }
+  });
+});
+    </script>
+<!-- Footer Section -->
+<footer class="weather-footer bg-dark text-white pt-5 pb-3">
+  <div class="container">
+    <div class="row">
+      <!-- Weather Quick Links -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-info mb-4"><i class="fas fa-map-marker-alt me-2"></i>Weather Resources</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#" class="text-white-50 footer-link"><i class="fas fa-chevron-right me-2"></i>Local Forecast</a></li>
+          <li class="mb-2"><a href="#" class="text-white-50 footer-link"><i class="fas fa-chevron-right me-2"></i>Radar Maps</a></li>
+          <li class="mb-2"><a href="#" class="text-white-50 footer-link"><i class="fas fa-chevron-right me-2"></i>Severe Alerts</a></li>
+          <li class="mb-2"><a href="#" class="text-white-50 footer-link"><i class="fas fa-chevron-right me-2"></i>Weather News</a></li>
+          <li class="mb-2"><a href="#" class="text-white-50 footer-link"><i class="fas fa-chevron-right me-2"></i>Historical Data</a></li>
+        </ul>
+      </div>
+      
+      <!-- Live Weather Widget -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-info mb-4"><i class="fas fa-cloud-sun me-2"></i>Current Conditions</h5>
+        <div class="live-weather-widget bg-secondary bg-opacity-10 p-3 rounded">
+          <div class="d-flex align-items-center mb-3">
+            <div id="footer-weather-icon" class="me-3">
+              <i class="fas fa-sun fa-3x text-warning"></i>
+            </div>
+            <div>
+              <h4 class="mb-0"><span id="footer-temp">72</span>°F</h4>
+              <small class="text-white-50" id="footer-weather-desc">Sunny</small>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <p class="mb-1"><i class="fas fa-wind me-2 text-info"></i> <span id="footer-wind">5</span> mph</p>
+              <p class="mb-1"><i class="fas fa-tint me-2 text-info"></i> <span id="footer-humidity">45</span>%</p>
+            </div>
+            <div class="col-6">
+              <p class="mb-1"><i class="fas fa-eye me-2 text-info"></i> <span id="footer-visibility">10</span> mi</p>
+              <p class="mb-1"><i class="fas fa-arrow-up me-2 text-info"></i> <span id="footer-pressure">30.12</span> in</p>
+            </div>
+          </div>
+          <button id="refresh-weather" class="btn btn-sm btn-info mt-2">
+            <i class="fas fa-sync-alt me-1"></i> Refresh
+          </button>
+        </div>
+      </div>
+      
+      <!-- Newsletter & Social -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-info mb-4"><i class="fas fa-envelope me-2"></i>Weather Alerts</h5>
+        <p class="text-white-50">Subscribe to receive severe weather alerts in your area.</p>
+        <form id="weather-alert-form" class="mb-4">
+          <div class="input-group">
+            <input type="email" class="form-control bg-dark text-white border-secondary" placeholder="Your Email" required>
+            <button class="btn btn-info" type="submit">Subscribe</button>
+          </div>
+        </form>
+        
+        <h5 class="text-info mb-3"><i class="fas fa-share-alt me-2"></i>Connect With Us</h5>
+        <div class="social-icons">
+          <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <hr class="my-4 bg-secondary">
+    
+    <!-- Copyright & Links -->
+    <div class="row">
+      <div class="col-md-6 mb-3 mb-md-0">
+        <p class="mb-0 text-white-50 small">
+          &copy; <span id="current-year"></span> WeatherSphere. All rights reserved.
+        </p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="#" class="text-white-50 small footer-link">Privacy Policy</a></li>
+          <li class="list-inline-item"><span class="text-white-50 mx-1">•</span></li>
+          <li class="list-inline-item"><a href="#" class="text-white-50 small footer-link">Terms of Use</a></li>
+          <li class="list-inline-item"><span class="text-white-50 mx-1">•</span></li>
+          <li class="list-inline-item"><a href="#" class="text-white-50 small footer-link">Contact Us</a></li>
+          <li class="list-inline-item"><span class="text-white-50 mx-1">•</span></li>
+          <li class="list-inline-item"><a href="#" class="text-white-50 small footer-link">API</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

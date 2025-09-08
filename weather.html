@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather360 - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="weather-dashboard">
+        <header>
+            <h1>Weather360</h1>
+            <div class="user-info">
+                <span id="welcomeUser"></span>
+                <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </header>
+        
+        <div class="search-container">
+            <input type="text" id="locationInput" placeholder="Enter city name">
+            <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+        </div>
+        
+        <div class="weather-display">
+            <div class="current-weather">
+                <h2 id="currentCity">New York, US</h2>
+                <div class="weather-main">
+                    <div class="temperature">
+                        <span id="currentTemp">72</span>°F
+                    </div>
+                    <div class="weather-condition">
+                        <i class="fas fa-sun weather-icon"></i>
+                        <span id="currentCondition">Sunny</span>
+                    </div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail">
+                        <i class="fas fa-wind"></i>
+                        <span id="windSpeed">5 mph</span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-tint"></i>
+                        <span id="humidity">45%</span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-arrow-up"></i>
+                        <span id="highTemp">78°F</span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-arrow-down"></i>
+                        <span id="lowTemp">65°F</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="forecast">
+                <h3>5-Day Forecast</h3>
+                <div class="forecast-days">
+                    <!-- Forecast items will be added by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Check if user is logged in
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = 'index.html';
+        }
+        
+        // Display username
+        document.getElementById('welcomeUser').textContent = `Welcome, ${sessionStorage.getItem('username') || 'User'}!`;
+        
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('username');
+            window.location.href = 'index.html';
+        });
+        
+        // Simulated weather data (in a real app, you would fetch from an API)
+        function loadWeatherData() {
+            // Current weather
+            document.getElementById('currentCity').textContent = 'New York, US';
+            document.getElementById('currentTemp').textContent = '72';
+            document.getElementById('currentCondition').textContent = 'Sunny';
+            document.getElementById('windSpeed').textContent = '5 mph';
+            document.getElementById('humidity').textContent = '45%';
+            document.getElementById('highTemp').textContent = '78°F';
+            document.getElementById('lowTemp').textContent = '65°F';
+            
+            // Forecast
+            const forecastData = [
+                { day: 'Mon', icon: 'fa-sun', high: '76°F', low: '64°F' },
+                { day: 'Tue', icon: 'fa-cloud-sun', high: '74°F', low: '62°F' },
+                { day: 'Wed', icon: 'fa-cloud-rain', high: '70°F', low: '60°F' },
+                { day: 'Thu', icon: 'fa-cloud-sun', high: '73°F', low: '63°F' },
+                { day: 'Fri', icon: 'fa-sun', high: '77°F', low: '65°F' }
+            ];
+            
+            const forecastContainer = document.querySelector('.forecast-days');
+            forecastContainer.innerHTML = '';
+            
+            forecastData.forEach(day => {
+                forecastContainer.innerHTML += `
+                    <div class="forecast-day">
+                        <div class="forecast-day-name">${day.day}</div>
+                        <i class="fas ${day.icon} forecast-icon"></i>
+                        <div class="forecast-temps">
+                            <span class="forecast-high">${day.high}</span>
+                            <span class="forecast-low">${day.low}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        
+        // Load weather data when page loads
+        loadWeatherData();
+        
+        // Search functionality
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            const location = document.getElementById('locationInput').value;
+            if (location) {
+                alert(`In a real app, this would search for: ${location}`);
+                // Here you would call a weather API with the location
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <title>Document</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #333;
+  padding: 0 20px;
+  height: 60px;
+}
+
+.logo {
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.bar {
+  height: 3px;
+  width: 25px;
+  background-color: #fff;
+  margin: 4px 0;
+  transition: 0.4s;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    right: 0;
+    height: 100vh;
+    top: 60px;
+    background-color: #333;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    transform: translateX(100%);
+    transition: transform 0.5s ease-in;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+.carousel-inner{
+  position: relative;
+  width: 100%;
+  height: 20%;
+  overflow: hidden;
+}
+.carousel-inner img{
+  width: 800px;
+  height: 500px;
+}
+.carousel-caption{
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+text-align: center;
+text-decoration: dashed;
+text-shadow: 20px;
+color: white;
+}
+.carousel-caption{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+.hero-image {
+  background-image: url("aa.jpg");
+  background-color: #cccccc;
+  height: 400px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  margin-bottom: 50px;
+}
+.hero-text {
+  margin-top: 30px;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color:black;
+}
+.box-button {
+      background-color: rgb(17, 17, 17);
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+}    
+.box-button:hover {
+      background-color: rgb(177, 240, 180);
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  height: 100%;
+  background-color: #474e5d;
+
+}
+
+html {
+  box-sizing: border-box;
+}
+.about-section {
+  text-align: center;
+  background-color: #474e5d;
+  color: white;
+  height: 100%;
+  width: 100%;
+
+}
+h2{
+  margin: 0px;
+  margin-bottom: 40px;
+  margin-top: 10px;
+
+}
+.second{
+  margin: 0px;
+  margin-bottom: 10px;
+  margin-top: 40px;
+
+}
+
+h2:hover{
+      opacity: 0.5;
+    }
+
+.title {
+  color: grey;
+}
+@media (max-width: 768px) {
+     h2 {
+        font-size: 2.5rem;
+    }
+    
+    p{
+        font-size: 1rem;
+    }
+    
+}
+@media (max-width: 480px) {
+    h2 {
+        font-size: 2rem;
+    }
+     p {
+        font-size: 1rem;
+    }
+    .second-button {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+}
+.carousel-inner{
+  position: relative;
+  width: 100%;
+  height: 20%;
+  overflow: hidden;
+}
+.carousel-inner img{
+  width: 400px;
+  height: 500px;
+}
+.second-button {
+    display: inline-block;
+    background-color: rgb(12, 12, 12);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #1a1919;
+    animation: fadeInUp 1s ease-out;
+}
+.second-button:hover {
+    background-color: transparent;
+    color: #302f2f;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+.second {
+  text-align: center;
+  background-color: #474e5d;
+  color: white;
+  height: 100%;
+  width: 100%;
+
+}
+
+</style>
+<script>
+    const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+</script>
+<body>
+  <nav class="navbar">
+    <div class="logo">WEATHER FORCASTING</div>
+    <ul class="nav-links">
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="map.html">MAP</a></li>
+      <li><a href="login.html">SIGN-UP</a></li>
+    </ul>
+    <div class="hamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+  </nav>
+  <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="clear sky.jpg" class="d-block w-100" alt="clear sky">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>BEYOND FORECASTS</h5>
+          <h4>Clear Sky</h4>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="rain 2.jpg" class="d-block w-100" alt="rain climate">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>BEYOND FORECASTS</h5>
+          <h4>Rainy Climate</h4>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="mist climate.jpg" class="d-block w-100" alt="mist climate">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>BEOYOND FORCASTS</h5>
+          <h4>MIST</h4>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="snow.jpg" class="d-block w-100" alt="snow climate">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>BEYOND FORECASTS</h5>
+          <h4>SNOW</h4>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+<div class="about-section">
+  <h2>ABOUT OUR SKY UPDATE</h2>
+  <p>
+    Weather refers to the short-term, daily atmospheric conditions at a specific location, 
+    while climate represents the long-term average weather patterns of a region. Climate is essentially
+     the average weather conditions observed over many years, including factors like temperature, precipitation
+     , and wind patterns. 
+</p>
+<br>
+<br>
+<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="clear sky.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="rain climate.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="mist climate.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="snow.jpg" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+</div>
+<div class="second">
+<p>Weather refers to the short-term, daily atmospheric conditions at a specific location, while climate represents the long-term average weather patterns of a region. Climate is essentially the average weather conditions observed over many years, including factors like temperature, precipitation, and wind patterns. 
+</p>
+<a href="sky about 2.html" class="second-button">Read More</a>
+</body>
+</html>
+
+</body>
+</html>

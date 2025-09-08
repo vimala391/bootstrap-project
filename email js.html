@@ -1,0 +1,115 @@
+ema<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticky Email Icon with Enquiry Form</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .email-icon {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #007bff;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .email-icon:hover {
+      background-color: #0056b3;
+    }
+
+    .enquiry-form {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 999;
+      width: 300px;
+    }
+
+    .enquiry-form input,
+    .enquiry-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .enquiry-form button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .enquiry-form button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<div class="email-icon" id="emailIcon">✉️</div>
+
+<div class="enquiry-form" id="enquiryForm">
+  <form id="contactForm">
+    <h3>Enquiry Form</h3>
+    <input type="text" name="from_name" placeholder="Your Name" required>
+    <input type="email" name="reply_to" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  // Initialize EmailJS
+  emailjs.init("obSIGwFRTkMN3TGDT");
+
+  const emailIcon = document.getElementById('emailIcon');
+  const enquiryForm = document.getElementById('enquiryForm');
+  const contactForm = document.getElementById('contactForm');
+
+  emailIcon.addEventListener('click', () => {
+    enquiryForm.style.display = enquiryForm.style.display === 'block' ? 'none' : 'block';
+  });
+
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    emailjs.sendForm('service_adopp8t', 'template_jiqvxjo', this)
+      .then(() => {
+        alert('Message sent successfully!');
+        enquiryForm.style.display = 'none';
+        contactForm.reset();
+      }, (error) => {
+        console.error('FAILED...', error);
+        alert('Failed to send message. Try again later.');
+      });
+  });
+</script>
+
+</body>
+</html>

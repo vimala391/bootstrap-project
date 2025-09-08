@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Login Page</title>
+  <link rel="stylesheet" href="styles.css" >
+</head>
+<style>
+    * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+    background-image: url(bc\ img.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.login-form h2 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #333;
+}
+
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #444;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+button {
+  width: 100%;
+  padding: 0.75rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #556cd6;
+}
+
+.error-message {
+  color: red;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+
+@media (max-width: 500px) {
+  .login-container {
+    padding: 1rem;
+    margin: 1rem;
+  }
+}
+
+</style>
+<body>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault(); 
+
+  const email = document.getElementById("user name").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const errorMessage = document.getElementById("errorMessage");
+
+  if (!username || !password) {
+    errorMessage.textContent = "Please fill in both fields.";
+    return;
+  }
+
+  if (username  === "user name" && password === "password123") {
+    errorMessage.style.color = "green";
+    errorMessage.textContent = "Login successful!";
+
+  } else {
+    errorMessage.textContent = "Invalid username or password.";
+  }
+});
+
+</script>
+
+  <div class="login-container">
+    <form class="login-form" id="loginForm">
+      <h2>Login</h2>
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="username" id="email" placeholder="username" required />
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required />
+      </div>
+      <button type="submit">REGISTER</button>
+      <p class="error-message" id="errorMessage"></p>
+      <div class="back">
+           <button type="submit" onclick="document.location='sky weather.html'">Next</button>
+        <br>
+        <br>
+        <button type="submit" onclick="document.location='sky update.html'">Back</button>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

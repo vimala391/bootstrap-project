@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compact Contact Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            min-height: 200vh;
+            background: #f5f5f5;
+        }
+
+        /* Sticky Email Icon */
+        .email-icon-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .email-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #ff5722;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .email-icon:hover {
+            transform: scale(1.1);
+            background-color: #e64a19;
+        }
+
+        .email-icon i {
+            color: white;
+            font-size: 20px;
+        }
+
+        /* Compact Enquiry Form */
+        .enquiry-form-container {
+            position: fixed;
+            bottom: -300px;
+            right: 20px;
+            width: 300px;
+            background-color: white;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            opacity: 0;
+        }
+
+        .enquiry-form-container.active {
+            bottom: 80px;
+            opacity: 1;
+        }
+
+        .form-header {
+            background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60');
+            background-size: cover;
+            background-position: center;
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+
+        .form-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .form-header h3 {
+            color: white;
+            position: relative;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            font-size: 12px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .form-content {
+            padding: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 3px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .submit-btn {
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #e64a19;
+        }
+
+        .submit-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #4CAF50;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .enquiry-form-container {
+                width: 280px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Your website content -->
+    <div style="padding: 20px;">
+        <h1>Website Content</h1>
+        <p>Scroll down to see the sticky email icon in action.</p>
+    </div>
+
+    <!-- Sticky Email Icon -->
+    <div class="email-icon-container" id="emailIcon">
+        <div class="email-icon">
+            <i class="fas fa-envelope"></i>
+        </div>
+    </div>
+
+    <!-- Compact Enquiry Form -->
+    <div class="enquiry-form-container" id="enquiryForm">
+        <div class="form-header">
+            <button class="close-btn" id="closeForm">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3>Quick Contact</h3>
+            <p>Send us a message</p>
+        </div>
+        <div class="form-content">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send</button>
+            </form>
+            <div class="success-message" id="successMessage">
+                <p>Thank you! Your message has been sent.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        // Initialize EmailJS with your Public Key
+        emailjs.init('YOUR_EMAILJS_PUBLIC_KEY');
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailIcon = document.getElementById('emailIcon');
+            const enquiryForm = document.getElementById('enquiryForm');
+            const closeForm = document.getElementById('closeForm');
+            const contactForm = document.getElementById('contactForm');
+            const successMessage = document.getElementById('successMessage');
+            const submitBtn = contactForm.querySelector('.submit-btn');
+
+            // Toggle form visibility
+            emailIcon.addEventListener('click', function() {
+                enquiryForm.classList.add('active');
+            });
+
+            closeForm.addEventListener('click', function() {
+                closeFormHandler();
+            });
+
+            function closeFormHandler() {
+                enquiryForm.classList.remove('active');
+                contactForm.reset();
+                successMessage.style.display = 'none';
+                contactForm.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send';
+            }
+
+            // Handle form submission
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+                
+                // Prepare form data
+                const formData = {
+                    from_name: document.getElementById('name').value,
+                    from_email: document.getElementById('email').value,
+                    message: document.getElementById('message').value
+                };
+
+                // Send email using EmailJS
+                emailjs.send('YOUR_EMAILJS_SERVICE_ID', 'YOUR_EMAILJS_TEMPLATE_ID', formData)
+                    .then(function(response) {
+                        console.log('Email sent successfully!', response);
+                        
+                        // Show success message
+                        contactForm.style.display = 'none';
+                        successMessage.style.display = 'block';
+                        
+                        // Reset button
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Send';
+                        
+                        // Hide form after 2 seconds
+                        setTimeout(closeFormHandler, 2000);
+                    }, function(error) {
+                        console.error('Failed to send email:', error);
+                        alert('Failed to send message. Please try again.');
+                        
+                        // Reset button
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Send';
+                    });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sticky Email Enquiry Form</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Sticky Email Icon */
+    .email-icon {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #007BFF;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+      font-size: 24px;
+    }
+
+    /* Enquiry Form Container */
+    .form-popup {
+      display: none;
+      position: fixed;
+      bottom: 100px;
+      right: 20px;
+      width: 300px;
+      background: url('https://via.placeholder.com/300x300?text=Background') no-repeat center center;
+      background-size: cover;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      z-index: 1000;
+    }
+
+    .form-popup form {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-popup input,
+    .form-popup textarea,
+    .form-popup button {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .form-popup button {
+      background: #007BFF;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .form-popup button:hover {
+      background: #0056b3;
+    }
+
+    @media screen and (max-width: 400px) {
+      .form-popup {
+        width: 90%;
+        right: 5%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Email Icon -->
+<div class="email-icon" onclick="toggleForm()">
+  ✉️
+</div>
+
+<!-- Enquiry Form -->
+<div class="form-popup" id="enquiryForm">
+  <form id="contactForm">
+    <input type="text" name="from_name" placeholder="Your Name" required />
+    <input type="email" name="from_email" placeholder="Your Email" required />
+    <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+  })();
+
+  const form = document.getElementById('contactForm');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+      .then(() => {
+        alert('Message sent successfully!');
+        form.reset();
+        toggleForm(); // Hide form after sending
+      }, (error) => {
+        alert('Failed to send message. Please try again.');
+        console.error(error);
+      });
+  });
+
+  function toggleForm() {
+    const formPopup = document.getElementById('enquiryForm');
+    formPopup.style.display = formPopup.style.display === 'block' ? 'none' : 'block';
+  }
+</script>
+
+</body>
+</html>

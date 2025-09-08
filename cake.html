@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script src="https://kit.fontawesome.com/1f02a32d28.js" crossorigin="anonymous"></script>
+<style>
+  *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 2rem 7%;
+    background: rgba(0, 0, 0, 0.005);
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 2rem;
+}
+.logo{
+        font-size: 2rem;
+        color: black;
+        font-size: medium;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+    .home{
+      background-image: url(bc\ 4.jpg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      text-align: center;
+      margin-top: 100px;
+      padding:150px;
+        }
+        .home img{
+        height: 200px;  
+        width: 300px;         
+        border-radius: 50px;
+        gap: 20px; 
+        }
+        .home img:hover{
+        opacity: 0.5;
+        }
+        .about{
+        background-image: url(bacground\ img.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        padding: 150px;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+    }
+    .about-btn{
+      margin-top: 30px;
+      margin-bottom: 50px;
+    }
+    section{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap:wrap;
+    }
+    section img{
+        width: 300px;
+        height: 200px;
+        border: 2px solid rgb(29, 29, 29);
+        border-radius: 50px;
+        box-shadow: 30px;
+        cursor: pointer;
+        margin: 20px;
+        transition: 3s;
+        text-align: center;
+    } 
+    .cake{
+        padding: 3px;
+        text-align: center;
+       }
+    section img:hover{
+      opacity: 0.5;
+    }
+    .contact{
+        text-align: center;
+         margin: 50px; 
+    }
+    @media only screen and (max-width: 320px) {
+      .header{
+        text-align: center;
+        font-size: small;
+      }
+      .home{
+      text-align: center;   
+      font-size: small;
+      }
+      .cakes{
+        text-align: center;
+        font-size: small;
+      }
+      .about{
+        text-align: center;
+        font-size: small;
+        width: 100px;
+        height: 300px;
+    }
+      .contact{
+        text-align: center;
+        font-size: small;
+      }
+
+    }
+
+
+ /* @media (max-width: 992px) {
+  .cakes.img {
+    grid-template-columns:auto auto auto auto;
+  }
+}
+@media (max-width: 768px) {
+  .navbar {
+    float: none;
+    text-align: center;
+  }
+}
+.navbar {
+  flex-direction: column;
+}
+.cakes.img{
+  grid-template-columns: auto auto auto;
+}
+
+@media (max-width: 480px) {
+.cakes.img{
+  grid-template-columns: auto;
+}
+}  
+.navbar{
+  flex-direction: row;
+}
+.cakes.img
+{
+  grid-template-columns: auto auto auto;
+}
+@media (max-width: 480px) {
+  .cakes.img{
+  grid-template-columns: auto auto auto;
+}
+}  
+.navbar{
+  flex-direction: row;
+}
+.navbar{
+  grid-template-columns: auto auto auto;
+}
+@media (max-width: 480px) {
+  .cakes.img{
+  grid-template-rows: auto auto;
+}
+}  
+.cakes.img{
+  flex-direction: row;
+}
+.cakes.img{
+  grid-template-rows: auto auto auto;
+}
+
+@media (max-width: 480px) {
+.cakes.img
+{
+  grid-template-rows: auto auto;
+}
+}
+.navbar{
+  flex-direction: row;
+}
+.cakes.img{
+  grid-template-rows: auto auto auto;
+}
+@media (max-width: 480px) {
+  .cakes.img
+  {
+  grid-template-rows: auto auto ;
+}
+}  
+.navbar {
+  flex-direction: row;
+}
+.cakes.img{
+  grid-template-rows: auto auto auto;
+}
+@media (max-width: 480px) {
+  .cakes.img{
+  grid-template-rows: auto;
+}
+}  
+.navbar {
+  flex-direction: row;
+}
+.cakes.img{
+  grid-template-rows: auto auto auto ;
+}
+@media (max-width: 480px) {
+  .cakes.img{
+    grid-template-rows:auto;
+  }
+}*/
+</style>
+<body>
+    |<header class="header">
+        <a href="#HOME" class="logo">
+            <span>MITHU CAKE SHOP</span>
+        </a>
+        <nav class="navbar">
+                <a href="#home" class="active">HOME</a>
+                <a href="#about">ABOUT US</a>
+                <a href="#cakes">CAKES</a>
+                <a href="#contact">CONTACT</a>
+                </nav>  
+    </header>
+    <section class="home"id="home">
+        <div class="home-content">
+            <h3>WELCOME TO</h3>
+        <h1 style="color: red;">MITHU<span> CAKE SHOP</span></h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
+             Aliquid eveniet impedit ratione minus minima, laborum 
+             nostrum sunt quibusdam vel cum nulla voluptatem pariatur
+            provident explicabo dicta atque quis officia possimus.
+        </p>
+        <img src="rainbow-cake.webp">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt exercitationem esse numquam quae fugit quia ratione fuga aliquam ipsa debitis? Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum ratione facere aliquid tenetur! Vitae expedita impedit id eum recusandae amet quam maiores, libero doloremque hic sint temporibus perspiciatis! Ullam, dolorum.</p>
+        </section>
+        <section class="about" id="about">
+        <div class="about-content">
+           <h2>ABOUT US</h2>
+           <img src="bday cake.jpg">
+           <img src="cake 1.png">
+           <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                Alias cupiditate dolorum architecto aut, ea omnis nostrum 
+                nihil suscipit maxime nulla eligendi temporibus earum eveniet 
+                quasi perspiciatis, atque consequatur natus rem itaque! Vero
+                aperiam, ex iure unde exercitationem quasi corrupti? Vitae.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Obcaecati harum itaque aliquam.
+        </p>
+        <div class="about-btn">
+        <a href="a"class="btn">Read More</a>
+        </div>
+        </div>
+       </section>
+       <section class="cakes" id="cakes">
+        <div class="img">
+        <img src="one.jpg">
+        <div class="cake">
+            <a href="a"class="btn">Order Now</a>
+          <h4><b>BLACK FOREST CAKE</b></h4>
+          <h3> 1kg 200</h3>
+        </div>
+      </div>
+      <div class="img">
+        <img src="two.jpg">
+        <div class="cake">
+            <a href="a"class="btn">Order Now</a>
+          <h4><b>WHITE FOREST CAKE</b></h4>
+          <h3> 1kg 250</h3>
+        </div>
+      </div>
+      <div class="img">
+        <img src="three.jpg">
+        <div class="cake">
+            <a href="a"class="btn">Order Now</a>
+          <h4><b>CHOCLATE TRUFFILE CAKE</b></h4>
+          <h3> 1kg 300</h3>
+        </div>
+      </div>
+      <div class="img">
+        <img src="four.jpg">
+        <div class="cake">
+            <a href="a"class="btn">Order Now</a>
+          <h4><b>CARAMEL CAKE</b></h4>
+          <h3> 1kg 300</h3>
+        </div>
+      </div>
+      <div class="img">
+        <img src="five.jpg">
+        <div class="cake">
+            <a href="a"class="btn">Order Now</a>
+            <h4><b>MANGO TRUFFILE CAKE</b></h4>
+          <h3> 1kg 300</h3>
+        </div>
+      </div>
+      <div class="img">
+        <img src="six.jpg">
+        <div class="cake">
+            <a href="a"class="btn">Order Now</a>
+            <h4><b>BUTTERSCOTCH CAKE</b></h4>
+          <h3> 1kg 230</h3>
+        </div>
+      </div>
+      <div class="img">
+        <img src="sseven.jpg">
+        <div class="cake">
+            <a href="a"class="btn">Order Now</a>
+            <h4><b>CHOCLATE CAKE</b></h4>
+          <h3> 1kg 300</h3>
+        </div>
+      </div>
+      <div class="img">
+        <img src="eight.jpg">
+        <div class="cake">
+            <a href="a"class="btn">Order Now</a>
+            <h4><b>RASAMALAI CAKE</b></h4>
+          <h3> 1kg 250</h3>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <h2>STORE INFORMATION</h2>
+        <h3>HEAD OFFICE 60,RGM COMPLEX,KUNIYAMUTHUR,COIMBATORE-641105</h3>
+        <h4>PHONE NUMBER:9080789174</h4>
+        <h4>EMAIL US:Mithu cakes @ gmail.com</h4>
+    </footer>
+    <div class="one">
+    <i class="fa-brands fa-instagram"></i>
+    <i class="fa-brands fa-facebook"></i>
+    </div>
+</body>
+</html>

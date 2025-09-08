@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Reviews | SkyCast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+
+        .main {
+            padding: 40px 0;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark-color);
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid var(--light-color);
+        }
+
+        .user-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .user-info .location {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .user-info .location i {
+            margin-right: 5px;
+            color: var(--primary-color);
+        }
+
+        .rating {
+            display: flex;
+            margin: 10px 0;
+        }
+
+        .rating i {
+            color: var(--warning-color);
+            margin-right: 3px;
+        }
+
+        .review-date {
+            color: #999;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .review-content {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .review-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .helpful-count {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .helpful-count i {
+            margin-right: 5px;
+            color: var(--success-color);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .helpful-count i:hover {
+            color: var(--primary-color);
+        }
+
+        .review-actions a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-left: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .review-actions a:hover {
+            color: var(--primary-color);
+        }
+
+        .add-review {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 40px;
+        }
+
+        .add-review h2 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .rating-input {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+
+        .rating-input input {
+            display: none;
+        }
+
+        .rating-input label {
+            font-size: 1.5rem;
+            color: #ddd;
+            cursor: pointer;
+            padding: 0 5px;
+        }
+
+        .rating-input input:checked ~ label,
+        .rating-input label:hover,
+        .rating-input label:hover ~ label {
+            color: var(--warning-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        .social-icons {
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            opacity: 0.8;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .reviews-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span>SkyCast</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="page-title">
+                <h1>Weather Service Reviews</h1>
+                <p>See what our users say about our weather forecasting accuracy and services</p>
+            </div>
+
+            <div class="reviews-container" id="reviewsContainer">
+                <!-- Reviews will be loaded here dynamically -->
+            </div>
+
+            <div class="add-review">
+                <h2>Share Your Experience</h2>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="userName">Your Name</label>
+                        <input type="text" id="userName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userLocation">Your Location</label>
+                        <input type="text" id="userLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Rating</label>
+                        <div class="rating-input">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star1" name="rating" value="1" checked>
+                            <label for="star1"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText">Your Review</label>
+                        <textarea id="reviewText" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span>SkyCast</span>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+                <p class="copyright">© 2023 SkyCast Weather Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toastNotification">Review submitted successfully!</div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Sample reviews data
+            const reviews = [
+                {
+                    id: 1,
+                    name: "Sarah Johnson",
+                    location: "New York, NY",
+                    avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+                    rating: 5,
+                    date: "May 15, 2023",
+                    content: "SkyCast has been incredibly accurate for my area. The hourly forecasts help me plan my outdoor activities perfectly. I especially love the severe weather alerts that have kept me safe during storms.",
+                    helpful: 24
+                },
+                {
+                    id: 2,
+                    name: "Michael Chen",
+                    location: "San Francisco, CA",
+                    avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+                    rating: 4,
+                    date: "April 28, 2023",
+                    content: "Great app overall, but sometimes the precipitation predictions are off by an hour or two. The radar maps are very detailed though, and the interface is clean and easy to use.",
+                    helpful: 12
+                }
+                {
+                    id: 3,
+                    name: "Emily Rodriguez",
+                    location: "Miami, FL",
+                    avatar: "https://randomuser.me/api/portraits/women/63.jpg",
+                    rating: 5,
+                    date: "April 10, 2023",
+                    content: "As someone who plans outdoor events, I rely heavily on weather forecasts. SkyCast has been the most reliable service I've used. The tropical storm updates are particularly valuable in my area.",
+                    helpful: 31
+                },
+                {
+                    id: 4,
+                    name: "David Wilson",
+                    location: "Chicago, IL",
+                    avatar: "https://randomuser.me/api/portraits/men/54.jpg",
+                    rating: 3,
+                    date: "March 22, 2023",
+                    content: "Decent weather predictions but the app could use some performance improvements. It tends to lag when loading radar animations. The temperature forecasts are usually accurate though.",
+                    helpful: 8
+                },
+                {
+                    id: 5,
+                    name: "Jessica Kim",
+                    location: "Seattle, WA",
+                    avatar: "https://randomuser.me/api/portraits/women/28.jpg",
+                    rating: 5,
+                    date: "March 15, 2023",
+                    content: "I love the detailed precipitation forecasts for my area. As a gardener, knowing exactly when it will rain helps me plan my watering schedule. The pollen count feature is also super helpful!",
+                    helpful: 19
+                },
+                {
+                    id: 6,
+                    name: "Robert Taylor",
+                    location: "Denver, CO",
+                    avatar: "https://randomuser.me/api/portraits/men/76.jpg",
+                    rating: 4,
+                    date: "February 28, 2023",
+                    content: "Very accurate for mountain weather which is hard to find. The snow accumulation predictions have been spot on this winter. Would like to see more customization options for the dashboard.",
+                    helpful: 14
+                }
+            ];
+
+            // Function to render stars based on rating
+            function renderStars(rating) {
+                let stars = '';
+                for (let i = 0; i < 5; i++) {
+                    if (i < rating) {
+                        stars += '<i class="fas fa-star"></i>';
+                    } else {
+                        stars += '<i class="far fa-star"></i>';
+                    }
+                }
+                return stars;
+            }
+
+            // Function to display reviews
+            function displayReviews() {
+                const reviewsContainer = $('#reviewsContainer');
+                reviewsContainer.empty();
+
+                reviews.forEach(review => {
+                    const reviewCard = `
+                        <div class="review-card" data-id="${review.id}">
+                            <div class="review-header">
+                                <img src="${review.avatar}" alt="${review.name}" class="user-avatar">
+                                <div class="user-info">
+                                    <h3>${review.name}</h3>
+                                    <div class="location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>${review.location}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="rating">
+                                ${renderStars(review.rating)}
+                            </div>
+                            <div class="review-date">${review.date}</div>
+                            <div class="review-content">
+                                <p>${review.content}</p>
+                            </div>
+                            <div class="review-footer">
+                                <div class="helpful-count">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    <span>${review.helpful} people found this helpful</span>
+                                </div>
+                                <div class="review-actions">
+                                    <a href="#">Report</a>
+                                    <a href="#">Share</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    reviewsContainer.append(reviewCard);
+                });
+            }
+
+            // Initial display of reviews
+            displayReviews();
+
+            // Handle form submission
+            $('#reviewForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = $('#userName').val();
+                const location = $('#userLocation').val();
+                const rating = $('input[name="rating"]:checked').val();
+                const content = $('#reviewText').val();
+                
+                // Create new review object
+                const newReview = {
+                    id: reviews.length + 1,
+                    name: name,
+                    location: location,
+                    avatar: `https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 100)}.jpg`,
+                    rating: parseInt(rating),
+                    date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                    content: content,
+                    helpful: 0
+                };
+                
+                // Add to reviews array
+                reviews.unshift(newReview);
+                
+                // Refresh reviews display
+                displayReviews();
+                
+                // Reset form
+                $('#reviewForm')[0].reset();
+                $('#star1').prop('checked', true);
+                
+                // Show toast notification
+                showToast('Review submitted successfully!');
+            });
+
+            // Handle helpful clicks
+            $(document).on('click', '.helpful-count i', function() {
+                const reviewCard = $(this).closest('.review-card');
+                const reviewId = parseInt(reviewCard.data('id'));
+                const helpfulCount = $(this).siblings('span');
+                
+                // Find the review in our array
+                const reviewIndex = reviews.findIndex(r => r.id === reviewId);
+                if (reviewIndex !== -1) {
+                    reviews[reviewIndex].helpful += 1;
+                    helpfulCount.text(`${reviews[reviewIndex].helpful} people found this helpful`);
+                    
+                    // Disable the button after click
+                    $(this).css('pointer-events', 'none').css('color', '#999');
+                    
+                    // Show toast
+                    showToast('Thanks for your feedback!');
+                }
+            });
+
+            // Toast notification function
+            function showToast(message) {
+                const toast = $('#toastNotification');
+                toast.text(message);
+                toast.addClass('show');
+                
+                setTimeout(() => {
+                    toast.removeClass('show');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
